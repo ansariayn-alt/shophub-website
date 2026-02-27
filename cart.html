@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopHub</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="nav-logo">
+            <a href="index.html">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">ShopHub</span>
+            </a>
+        </div>
+
+        <div class="nav-search">
+            <input type="text" placeholder="Search products..." id="navSearchInput">
+            <button class="search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="index.html#categories" class="nav-link">Categories</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="cart-btn active">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="products.html" class="mobile-link">Products</a>
+        <a href="index.html#categories" class="mobile-link">Categories</a>
+    </div>
+</nav>
+
+<!-- ================= CART PAGE ================= -->
+<section class="cart-page">
+    <div class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">Shopping Cart</h1>
+            <p class="page-subtitle">Review your items before checkout</p>
+        </div>
+
+        <div class="cart-layout">
+
+            <!-- ===== CART ITEMS ===== -->
+            <div class="cart-items">
+
+                <div id="cartItemsContainer">
+                    <!-- JS Injected Items -->
+                </div>
+
+                <!-- EMPTY CART -->
+                <div id="emptyCart" class="empty-cart" style="display:none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Add some products to get started!</p>
+                    <a href="products.html" class="btn btn-primary">
+                        Continue Shopping
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- ===== CART SUMMARY ===== -->
+            <div class="cart-summary">
+
+                <h2 class="summary-title">Order Summary</h2>
+
+                <div class="summary-details">
+
+                    <div class="summary-row">
+                        <span>
+                            Subtotal (<span id="itemCount">0</span> items)
+                        </span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">$0.00</span>
+                    </div>
+
+                    <div class="summary-row discount-row">
+                        <span>Discount</span>
+                        <span id="discount">-$0.00</span>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+
+                </div>
+
+                <!-- PROMO -->
+                <div class="promo-code">
+                    <input type="text" id="promoInput" placeholder="Enter promo code">
+                    <button class="btn btn-outline" id="applyPromo">
+                        Apply
+                    </button>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="checkoutBtn">
+                    Proceed to Checkout
+                </button>
+
+                <a href="products.html" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+
+                <!-- BENEFITS -->
+                <div class="cart-benefits">
+                    <div class="benefit-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Free shipping over $50</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure checkout</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-undo"></i>
+                        <span>Easy returns</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Action completed!</span>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3 class="footer-title">
+                    <span class="logo-icon">◆</span> ShopHub
+                </h3>
+                <p class="footer-text">
+                    Your destination for quality products and exceptional shopping experience.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-section-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#categories">Categories</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-section-title">Customer Service</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-section-title">Newsletter</h4>
+                <p class="footer-text">Subscribe to get special offers and updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit" class="btn btn-primary">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShopHub. All rights reserved.</p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="data.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html>
